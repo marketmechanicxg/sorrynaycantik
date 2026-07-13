@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d0509" />
+  <title>I'm Sorry, Nayla ✦</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Outfit:wght@300;400&display=swap" rel="stylesheet" />
+
+  <!-- Swiper CSS (CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <!-- AOS CSS (CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
+
+  <!-- GLightbox CSS (CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
+
+  <!-- Project CSS — ORDER MATTERS -->
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/effects.css" />
+  <link rel="stylesheet" href="./css/animation.css" />
+  <link rel="stylesheet" href="./css/gallery.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+  <link rel="stylesheet" href="./css/alignment-fix.css" />
+  <link rel="stylesheet" href="./css/enhancements.css" />
+  <link rel="stylesheet" href="./css/ice-theme.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     FLOATING HEARTS (ambient, fixed overlay)
+═══════════════════════════════════════════════════════════════ -->
+<div class="floating-hearts" id="floatingHearts" aria-hidden="true"></div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     GLOBAL CINEMATIC BACKGROUND
+═══════════════════════════════════════════════════════════════ -->
+<div class="global-bg" aria-hidden="true">
+  <!-- Three.js 3D particle layer -->
+  <canvas class="three-canvas" id="threeCanvas"></canvas>
+  <canvas class="bg-canvas" id="bgCanvas"></canvas>
+  <div class="bg-aurora bg-aurora-1"></div>
+  <div class="bg-aurora bg-aurora-2"></div>
+  <div class="bg-aurora bg-aurora-3"></div>
+  <div class="bg-mesh"></div>
+  <div class="bg-noise"></div>
+  <div class="bg-orb bg-orb-a"></div>
+  <div class="bg-orb bg-orb-b"></div>
+  <div class="bg-orb bg-orb-c"></div>
+  <div class="bg-orb bg-orb-d"></div>
+  <div class="bg-fog"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     CINEMATIC INTRO SCREEN
+═══════════════════════════════════════════════════════════════ -->
+<div class="intro" id="intro" role="dialog" aria-label="Apology intro">
+  <div class="intro-bg"></div>
+  <canvas class="intro-canvas" id="introCanvas"></canvas>
+  <div class="intro-aurora" aria-hidden="true"></div>
+  <div class="intro-content">
+    <div class="intro-logo" id="introLogo" aria-hidden="true">♡</div>
+    <div class="intro-lines">
+      <span class="intro-line-text" id="iLine1">Sebuah Permintaan Maaf, Tulus dari Hati</span>
+      <div class="intro-line-large" aria-label="I'm Sorry">Maaf, Nayla</div>
+      <span class="intro-line-sub" id="iLine3">with all my heart</span>
+    </div>
+    <div class="intro-rule" id="introRule"></div>
+    <div class="intro-date-line" id="introDateLine"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════════════════════════════ -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#hero" aria-label="Home">
+      <span class="nav-brand-heart">♡</span>
+      <span class="nav-brand-name">Maaf, Nayla</span>
+    </a>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links" id="navLinks" role="list">
+      <li><a class="nav-link" href="#hero">Home</a></li>
+      <li><a class="nav-link" href="#gallery">Gallery</a></li>
+      <li><a class="nav-link" href="#reasons">Alasan</a></li>
+      <li><a class="nav-link" href="#message">Pesan</a></li>
+      <li><a class="nav-link" href="#finale">Penutup</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-parallax-layer" aria-hidden="true">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+    <div class="hero-streak hero-streak-1"></div>
+    <div class="hero-streak hero-streak-2"></div>
+    <div class="hero-streak hero-streak-3"></div>
+  </div>
+
+  <canvas class="hero-bokeh-canvas" id="heroBokeh" aria-hidden="true"></canvas>
+  <div class="hero-particles" id="heroParticles" aria-hidden="true"></div>
+  <div class="hero-vignette" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">✦ &nbsp; A Sincere Apology &nbsp; ✦</p>
+
+    <div class="hero-title-wrap">
+      <span class="hero-script">I'm</span>
+      <div class="hero-title-rule" aria-hidden="true"></div>
+      <span class="hero-serif">Sorry</span>
+      <span class="hero-name">Nayla</span>
+    </div>
+
+    <div class="hero-ornament" aria-hidden="true">
+      <div class="hero-orn-line"></div>
+      <span class="hero-orn-diamond">✦</span>
+      <div class="hero-orn-line"></div>
+    </div>
+
+    <p class="hero-date" id="heroDate"></p>
+    <p class="hero-tagline">Aku tahu kata maaf aja nggak akan pernah cukup, tapi ini awal dari niatku buat memperbaiki semuanya</p>
+
+    <div class="hero-cta-wrap">
+      <a href="#gallery" class="btn-luxury" data-magnetic aria-label="Explore gallery">
+        <span class="btn-glow"></span>
+        <span class="btn-shine"></span>
+        <span class="btn-text">Baca Ceritanya ✦</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-divider" aria-hidden="true">
+    <div class="divider-line"></div>
+    <span class="divider-diamond">✦</span>
+    <div class="divider-line"></div>
+  </div>
+
+  <div class="hero-scroll-indicator" aria-hidden="true">
+    <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+    <span>scroll</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     GALLERY
+═══════════════════════════════════════════════════════════════ -->
+<section class="gallery-section" id="gallery">
+  <div class="section-header" data-aos="fade-up">
+    <p class="section-pre">Just Nayla</p>
+    <h2 class="section-title">Galeri Kenangan Kita</h2>
+    <p class="section-sub">Setiap foto ini nyimpen momen yang nggak akan pernah aku sesalin, cuma cara aku salah nyikapinnya aja.</p>
+  </div>
+
+  <div class="gallery-swiper-wrap">
+    <!-- Arrows must be OUTSIDE #gallerySwiper for correct positioning -->
+    <button class="gallery-prev" aria-label="Previous slide">&#8592;</button>
+    <button class="gallery-next" aria-label="Next slide">&#8594;</button>
+
+    <div id="gallerySwiper" class="swiper">
+      <div class="swiper-wrapper">
+        <!-- Slides injected by script.js -->
+      </div>
+    </div>
+
+    <div class="gallery-pagination swiper-pagination"></div>
+  </div>
+
+  <div class="gallery-hint" aria-hidden="true">
+    <div class="gallery-hint-line"></div>
+    <p>Swipe to explore</p>
+    <div class="gallery-hint-line"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     REASONS
+═══════════════════════════════════════════════════════════════ -->
+<section class="reasons-section" id="reasons">
+  <div class="reasons-bg-glow" aria-hidden="true"></div>
+
+  <div class="section-header" data-aos="fade-up">
+    <p class="section-pre">Why I'm Sorry</p>
+    <h2 class="section-title">Alasan Kenapa Aku Minta Maaf</h2>
+    <p class="section-sub">Cuma sebagian kecil dari semua hal yang bikin aku sadar aku salah</p>
+  </div>
+
+  <div class="reasons-grid">
+    <article class="reason-card tilt-card" data-aos="fade-up" data-aos-delay="0">
+      <p class="reason-number">01</p>
+      <span class="reason-icon">🌹</span>
+      <h3 class="reason-title">Sikap Egoisku</h3>
+      <p class="reason-text">Aku sering mikirin diri sendiri duluan tanpa nanya perasaan kamu. Itu nggak fair, dan aku sadar itu nyakitin.</p>
+      <div class="reason-glow"></div>
+    </article>
+
+    <article class="reason-card tilt-card" data-aos="fade-up" data-aos-delay="80">
+      <p class="reason-number">02</p>
+      <span class="reason-icon">💫</span>
+      <h3 class="reason-title">Kata-Kataku yang Nyakitin</h3>
+      <p class="reason-text">Ada momen aku ngomong tanpa mikir dulu, dan itu ninggalin luka yang harusnya nggak pernah kamu rasain.</p>
+      <div class="reason-glow"></div>
+    </article>
+
+    <article class="reason-card tilt-card" data-aos="fade-up" data-aos-delay="160">
+      <p class="reason-number">03</p>
+      <span class="reason-icon">✨</span>
+      <h3 class="reason-title">Waktu yang Aku Sia-Siain</h3>
+      <p class="reason-text">Aku kadang lebih milih hal lain daripada waktu buat kamu, padahal kamu selalu ada dan sabar nungguin aku.</p>
+      <div class="reason-glow"></div>
+    </article>
+
+    <article class="reason-card tilt-card" data-aos="fade-up" data-aos-delay="240">
+      <p class="reason-number">04</p>
+      <span class="reason-icon">🌙</span>
+      <h3 class="reason-title">Kurangnya Komunikasi</h3>
+      <p class="reason-text">Aku sering diem daripada ngomong jujur soal perasaanku, dan itu bikin kamu nebak-nebak sendiri, maaf ya.</p>
+      <div class="reason-glow"></div>
+    </article>
+
+    <article class="reason-card tilt-card" data-aos="fade-up" data-aos-delay="320">
+      <p class="reason-number">05</p>
+      <span class="reason-icon">🌸</span>
+      <h3 class="reason-title">Janji yang Belum Aku Tepatin</h3>
+      <p class="reason-text">Ada beberapa hal yang aku janjiin tapi belum aku bayar, dan kamu berhak lebih dari sekadar kata-kata kosong.</p>
+      <div class="reason-glow"></div>
+    </article>
+
+    <article class="reason-card tilt-card" data-aos="fade-up" data-aos-delay="400">
+      <p class="reason-number">06</p>
+      <span class="reason-icon">⭐</span>
+      <h3 class="reason-title">Karena Kamu Berharga</h3>
+      <p class="reason-text">Yang paling penting, aku minta maaf karena kamu terlalu berharga buat dibikin sedih sama sikapku sendiri.</p>
+      <div class="reason-glow"></div>
+    </article>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     MESSAGE
+═══════════════════════════════════════════════════════════════ -->
+<section class="message-section" id="message">
+  <div class="message-bg-orb msg-orb-1" aria-hidden="true"></div>
+  <div class="message-bg-orb msg-orb-2" aria-hidden="true"></div>
+
+  <div class="message-container">
+    <div class="section-header" data-aos="fade-up">
+      <p class="section-pre">A Letter For You</p>
+      <h2 class="section-title">Sepucuk Maaf Dari Hati</h2>
+    </div>
+
+    <div class="message-card tilt-card">
+
+      <!-- ✏️ EDITABLE LETTER — edit your personal message below -->
+      <div class="message-letter">
+        <span class="message-letter-label">✦ &nbsp; a letter, just for you &nbsp; ✦</span>
+
+        <div class="message-text">
+          <!--
+            ══════════════════════════════════════════════
+            ✏️  TULIS PESANMU DI SINI
+            Setiap <p class="message-para"> = satu paragraf.
+            Gunakan <span class="message-highlight">teks</span>
+            untuk kalimat yang ingin kamu tonjolkan.
+            ══════════════════════════════════════════════
+          -->
+
+          <p class="message-para">
+            Nayla, aku tau kata maaf itu gampang banget diucapin tapi susah
+            banget buat bener-bener dirasain tulus. Tapi aku pengen kamu tau,
+            ini bukan sekadar kata basa-basi. Aku beneran nyesel udah bikin
+            kamu sedih, kecewa, atau ngerasa nggak dihargai selama ini.
+          </p>
+
+          <p class="message-para">
+            Aku sadar
+            <span class="message-highlight">nggak ada alasan yang bisa nutupin kesalahanku</span>,
+            dan aku juga nggak mau nyari-nyari alasan buat ngebenerin apa
+            yang udah aku lakuin. Yang aku tau, kamu deserve diperlakukan
+            jauh lebih baik dari itu, dan aku gagal ngasih itu ke kamu.
+          </p>
+
+          <p class="message-para">
+            Kalo boleh jujur, aku kangen versi kita yang ketawa bareng tanpa
+            beban, yang nggak ada canggung-canggungnya. Aku pengen benerin
+            ini, pelan-pelan, sesabar yang kamu butuhin, tanpa maksa kamu
+            buat langsung baik-baik aja sama aku lagi.
+          </p>
+
+          <p class="message-para">
+            Aku nggak minta kamu maafin aku sekarang juga. Aku cuma pengen
+            kamu tau bahwa aku beneran mikirin ini, dan aku siap berubah
+            jadi lebih baik lagi buat kamu. Se-marah apapun kamu sekarang,
+            <span class="message-highlight">aku tetep di sini, nunggu kamu siap.</span>
+          </p>
+        </div>
+
+        <div class="message-signature">
+          <span class="message-signature-name">Dengan tulus dan penuh penyesalan</span>
+          <span class="message-signature-sub">✦ &nbsp; Prince &nbsp; ✦</span>
+        </div>
+      </div>
+      <!-- ✏️ END EDITABLE LETTER -->
+
+      <!-- Closing -->
+      <div class="message-final">
+        <div class="message-final-rule">
+          <div class="divider-line"></div>
+          <span class="divider-diamond">✦</span>
+          <div class="divider-line"></div>
+        </div>
+        <p class="message-final-text">I'm Truly Sorry</p>
+        <p class="message-final-sub">Maafin aku, Nayla — dengan segenap hati aku minta maaf.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     FINALE
+═══════════════════════════════════════════════════════════════ -->
+<section class="finale-section" id="finale">
+  <canvas class="finale-canvas" id="finaleCanvas" aria-hidden="true"></canvas>
+  <div class="finale-glow-ring" aria-hidden="true"></div>
+  <div class="finale-hearts" id="finaleHearts" aria-hidden="true"></div>
+
+  <div class="finale-content">
+    <span class="finale-icon" aria-hidden="true">♡</span>
+    <p class="finale-pre">✦ &nbsp; the end &amp; a new beginning &nbsp; ✦</p>
+    <h2 class="finale-title">Maafin <em>Aku</em></h2>
+
+    <div class="finale-divider" aria-hidden="true">
+      <div class="divider-line"></div>
+      <span class="divider-diamond">✦</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <p class="finale-quote">"Aku salah, aku sadar, dan aku janji bakal jadi lebih baik lagi."</p>
+    <p class="finale-wish">Terima kasih udah mau baca sampai sini. I love you, Nayla. 🌹</p>
+
+    <button class="confetti-btn" id="confettiBtn" aria-label="Celebrate with confetti">
+      <span class="confetti-btn-glow"></span>
+      <span class="confetti-btn-text">✦ Peluk Aku ✦</span>
+    </button>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-particles" id="footerParticles" aria-hidden="true"></div>
+  <div class="footer-divider" aria-hidden="true">
+    <div class="divider-line"></div>
+    <span class="divider-diamond">✦</span>
+    <div class="divider-line"></div>
+  </div>
+  <div class="footer-content">
+    <div class="footer-diamond" aria-hidden="true">♡</div>
+    <h3 class="footer-title">Made With Love & Regret</h3>
+    <p class="footer-sub">Untuk orang paling berharga yang pernah aku sakitin</p>
+    <p class="footer-quote">"Kesalahanku bukan kegagalanku buat mencintaimu, tapi pengingat buat berubah."</p>
+    <p class="footer-copy">I'm Sorry, Nayla &nbsp;✦&nbsp; With All My Heart</p>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCRIPTS
+     FIX: Only load ONE script file (script.js).
+     core.js / navbar.js / animation.js / slider.js dihapus dari
+     load list karena semua fungsinya sudah ada di script.js.
+     Loading keduanya = double GSAP registration + fungsi konflik.
+═══════════════════════════════════════════════════════════════ -->
+<!-- GSAP + Plugins -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/TextPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/CustomEase.min.js"></script>
+
+<!-- Lenis smooth scroll -->
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+<!-- AOS -->
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+<!-- Swiper -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<!-- Three.js -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+<!-- canvas-confetti -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+<!-- GLightbox -->
+<script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+
+<!-- Project JS — single orchestrator file -->
+<script src="./js/script.js"></script>
+<!-- Enhancement JS -->
+<script src="./js/enhancements.js"></script>
+</body>
+</html>
